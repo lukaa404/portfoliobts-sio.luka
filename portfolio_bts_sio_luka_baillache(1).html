@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio BTS SIO — Luka Baillache</title>
+    <!-- Chargement de la police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration Tailwind pour le mode sombre et la palette principale #5100FF -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        electric: {
+                            DEFAULT: '#5100FF',
+                            light: '#7333FF',
+                            dark: '#3B00BD',
+                            deep: '#240075',
+                            soft: '#E6DCFF',
+                        },
+                        slate: {
+                            850: '#151e32',
+                            950: '#0a0f1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Animations subtiles au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Effet de grille tech en arrière-plan du Hero avec #5100FF */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(115, 51, 255, 0.24) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .light .bg-grid-pattern {
+            background-image: radial-gradient(rgba(81, 0, 255, 0.16) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-[#5100FF] selection:text-white">
+
+    <!-- Barre de navigation sticky -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo / Nom -->
+            <a href="#accueil" class="flex items-center gap-2 font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5100FF] to-[#3B00BD] flex items-center justify-center text-white text-sm font-extrabold shadow-md shadow-[#5100FF]/30">LB</span>
+                <span>Luka <span class="text-[#5100FF] dark:text-[#7333FF]">Baillache</span></span>
+            </a>
+
+            <!-- Navigation Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#accueil" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">Accueil</a>
+                <a href="#a-propos" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">À propos</a>
+                <a href="#parcours" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">Parcours</a>
+                <a href="#competences" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">Compétences</a>
+                <a href="#projets" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">Projets</a>
+                <a href="#veille" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">Veille</a>
+                <a href="#contact" class="hover:text-[#5100FF] dark:hover:text-[#7333FF] transition-colors">Contact</a>
+            </nav>
+
+            <!-- Boutons d'action à droite (Toggle Thème + Menu Mobile) -->
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" aria-label="Changer de thème" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-[#7333FF] hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-[#5100FF]">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-2 shadow-xl">
+            <a href="#accueil" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">Accueil</a>
+            <a href="#a-propos" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">À propos</a>
+            <a href="#parcours" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">Parcours</a>
+            <a href="#competences" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">Compétences</a>
+            <a href="#projets" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">Projets</a>
+            <a href="#veille" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">Veille</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#5100FF] dark:hover:text-[#7333FF]">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO / ACCUEIL -->
+        <section id="accueil" class="relative overflow-hidden bg-grid-pattern py-20 sm:py-28 lg:py-36">
+            <!-- Halo lumineux en arrière-plan -->
+            <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#5100FF]/15 dark:bg-[#5100FF]/25 blur-3xl"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5100FF]/10 dark:bg-[#5100FF]/20 border border-[#5100FF]/30 text-[#3B00BD] dark:text-[#E6DCFF] text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#5100FF] dark:bg-[#7333FF] animate-pulse"></span>
+                    Portfolio Académique &amp; Professionnel · EFREI BTS SIO 1 GROUPE 1 SIO 1
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight max-w-4xl mx-auto">
+                    Luka Baillache — <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#5100FF] to-[#7333FF] dark:from-[#7333FF] dark:to-[#E6DCFF]">Étudiant BTS SIO</span>
+                </h1>
+                <p class="mt-6 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-light">
+                    1re année · EFREI BTS SIO 1 GROUPE 1 SIO 1 · Support, Réseaux &amp; Développement
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#competences" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#5100FF] to-[#3B00BD] hover:from-[#7333FF] hover:to-[#5100FF] text-white font-semibold shadow-lg shadow-[#5100FF]/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i>
+                        Voir mes compétences
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-slate-800/80 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 hover:border-[#5100FF] dark:hover:border-[#7333FF] font-semibold shadow-sm transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-envelope text-[#5100FF] dark:text-[#7333FF]"></i>
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. À PROPOS -->
+        <section id="a-propos" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">À propos de moi</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#5100FF] to-[#7333FF] mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+                        <p>
+                            Issu d'un baccalauréat avec les spécialités <strong class="text-slate-900 dark:text-white">Mathématiques et NSI</strong> (Numérique et Sciences Informatiques), je me suis orienté vers le <strong class="text-[#5100FF] dark:text-[#7333FF]">BTS SIO</strong> (EFREI BTS SIO 1 GROUPE 1 SIO 1) pour son approche concrète et pratique de l'informatique.
+                        </p>
+                        <p>
+                            Mes deux stages d'observation (en <strong class="text-slate-900 dark:text-white">3e</strong> et en <strong class="text-slate-900 dark:text-white">2nde</strong>) m'ont permis de découvrir le fonctionnement réel d'un <strong class="text-slate-900 dark:text-white">parc informatique</strong> ainsi que le quotidien d'une <strong class="text-slate-900 dark:text-white">équipe de développement</strong>, confirmant mon intérêt pour la résolution de problèmes techniques et l'entraide.
+                        </p>
+                        <p>
+                            Curieux, rigoureux et persévérant face aux bogues, j'aime comprendre comment les systèmes fonctionnent <em>« sous le capot »</em> afin de proposer des solutions fiables et documentées.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 hover:border-[#5100FF]/60 transition-colors">
+                            <i class="fa-solid fa-graduation-cap text-2xl text-[#5100FF] dark:text-[#7333FF] mb-3"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Formation</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">BTS SIO 1re année<br>EFREI BTS SIO 1 GROUPE 1 SIO 1</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 hover:border-[#5100FF]/60 transition-colors">
+                            <i class="fa-solid fa-code text-2xl text-[#7333FF] mb-3"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Spécialités Bac</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mathématiques<br>&amp; NSI</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 hover:border-[#5100FF]/60 transition-colors">
+                            <i class="fa-solid fa-briefcase text-2xl text-[#5100FF] dark:text-[#7333FF] mb-3"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Expérience</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">2 stages d'observation<br>(3e &amp; 2nde)</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 hover:border-[#5100FF]/60 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-chart text-2xl text-[#7333FF] mb-3"></i>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-sm">Atout clé</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Curieux, rigoureux<br>&amp; persévérant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PARCOURS & FORMATIONS (TIMELINE VERTICALE) -->
+        <section id="parcours" class="py-20 bg-slate-50 dark:bg-slate-950">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Parcours &amp; Formations</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#5100FF] to-[#7333FF] mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="relative border-l-2 border-[#5100FF]/35 dark:border-[#7333FF]/45 ml-3 sm:ml-6 space-y-10">
+                    <!-- Étape 1 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#5100FF] ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#5100FF]/60 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#3B00BD] dark:text-[#E6DCFF] mb-2">1re année · En cours</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">BTS Services Informatiques aux Organisations (SIO)</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">EFREI BTS SIO 1 GROUPE 1 SIO 1</p>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#7333FF] ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#5100FF]/60 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#3B00BD] dark:text-[#E6DCFF] mb-2">Terminale</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Baccalauréat Général — Spécialités Mathématiques &amp; NSI</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Approfondissement en algorithmique, logique mathématique et sciences du numérique.</p>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#3B00BD] ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#5100FF]/60 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-2">Stage · Classe de 2nde</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Stage d'observation en entreprise</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Découverte d'un parc informatique et d'une équipe de développement.</p>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#5100FF]/60 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-2">Stage · Classe de 3e</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Stage d'observation en entreprise</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Première immersion en milieu professionnel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COMPÉTENCES ACQUISES (ONGLETS INTERACTIFS : MONDE 1 & MONDE 2) -->
+        <section id="competences" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Compétences acquises</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+                        Progression structurée autour des Mondes 1 et 2 et du référentiel BTS SIO (Bloc B1 — Support et mise à disposition de services informatiques).
+                    </p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#5100FF] to-[#7333FF] mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Sélecteur d'onglets -->
+                <div class="flex flex-col sm:flex-row justify-center gap-3 mb-10">
+                    <button onclick="switchTab('monde1')" id="tab-monde1" class="tab-btn px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-gradient-to-r from-[#5100FF] to-[#3B00BD] text-white shadow-md shadow-[#5100FF]/25">
+                        <i class="fa-solid fa-compass mr-2"></i>Monde 1 : Prendre ses marques
+                    </button>
+                    <button onclick="switchTab('monde2')" id="tab-monde2" class="tab-btn px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                        <i class="fa-solid fa-headset mr-2"></i>Monde 2 : Univers du savoir : Mettre à disposition et soutenir
+                    </button>
+                </div>
+
+                <!-- Contenu Monde 1 -->
+                <div id="content-monde1" class="tab-content space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Carte 1 -->
+                        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-[#5100FF]/60 hover:-translate-y-1 transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Patrimoine informatique</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Recenser et identifier les ressources numériques, comprendre l'architecture d'un poste et d'un réseau.
+                            </p>
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-700/70">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#5100FF] dark:text-[#7333FF]">Preuves &amp; livrables</span>
+                                <ul class="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mr-1.5"></i>Schéma d'infrastructure</li>
+                                    <li><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mr-1.5"></i>Inventaire de poste</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Carte 2 -->
+                        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-[#5100FF]/60 hover:-translate-y-1 transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Organisation &amp; Mode projet</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Planifier ses tâches, travailler en équipe de manière collaborative et documenter son travail.
+                            </p>
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-700/70">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#5100FF] dark:text-[#7333FF]">Preuves &amp; livrables</span>
+                                <ul class="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mr-1.5"></i>Tableau Kanban / Trello</li>
+                                    <li><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mr-1.5"></i>Compte rendu de groupe</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Carte 3 -->
+                        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-[#5100FF]/60 hover:-translate-y-1 transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Développement professionnel</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Mettre en place son environnement d'apprentissage et initier son portfolio professionnel.
+                            </p>
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-700/70">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#5100FF] dark:text-[#7333FF]">Preuves &amp; livrables</span>
+                                <ul class="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mr-1.5"></i>Ce portfolio web</li>
+                                    <li><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mr-1.5"></i>Profils LinkedIn / GitHub</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau récapitulatif Monde 1 -->
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 shadow-sm">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 dark:border-slate-700 bg-[#5100FF]/5 dark:bg-[#5100FF]/15 text-[#3B00BD] dark:text-[#E6DCFF]">
+                                    <th class="py-3.5 px-5 font-semibold">Domaine (Monde 1)</th>
+                                    <th class="py-3.5 px-5 font-semibold">Compétences mobilisées</th>
+                                    <th class="py-3.5 px-5 font-semibold">Preuves / Livrables</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-700/70 text-slate-600 dark:text-slate-300">
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900 dark:text-white">Patrimoine informatique</td>
+                                    <td class="py-3.5 px-5">Recenser et identifier les ressources numériques, comprendre l'architecture d'un poste et d'un réseau</td>
+                                    <td class="py-3.5 px-5">Schéma d'infrastructure, inventaire de poste</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900 dark:text-white">Organisation &amp; Mode projet</td>
+                                    <td class="py-3.5 px-5">Planifier ses tâches, travailler en équipe, documenter son travail</td>
+                                    <td class="py-3.5 px-5">Tableau Kanban / Trello, compte rendu de groupe</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900 dark:text-white">Développement professionnel</td>
+                                    <td class="py-3.5 px-5">Mettre en place son environnement d'apprentissage et initier son portfolio</td>
+                                    <td class="py-3.5 px-5">Lien vers ce portfolio, profil LinkedIn / GitHub</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Contenu Monde 2 (caché par défaut) -->
+                <div id="content-monde2" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Sous-bloc A Monde 2 -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-[#5100FF]/60 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#3B00BD] dark:text-[#E6DCFF] mb-2">Sous-bloc A · Support &amp; Incidents</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Répondre aux incidents et aux demandes d'assistance et d'évolution</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#5100FF] dark:text-[#7333FF] mt-1 shrink-0"></i><span><strong>Collecter, suivre et orienter des demandes :</strong> Réceptionner un ticket (ex. via GLPI en compte <em>post-only</em> ou technicien), qualifier la panne, définir le niveau d'urgence et suivre son cycle de vie.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#5100FF] dark:text-[#7333FF] mt-1 shrink-0"></i><span><strong>Traiter des demandes concernant les services réseau et système, applicatifs :</strong> Diagnostiquer un incident matériel ou logiciel, effectuer des vérifications de premier niveau et résoudre ou escalader la demande.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#5100FF] dark:text-[#7333FF] mt-1 shrink-0"></i><span><strong>Documenter les interventions :</strong> Rédiger des comptes rendus clairs pour capitaliser les solutions dans une base de connaissances (« Univers du savoir »).</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Sous-bloc B Monde 2 -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-[#7333FF]/60 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#3B00BD] dark:text-[#E6DCFF] mb-2">Sous-bloc B · Déploiement &amp; Accompagnement</span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Mettre à disposition des utilisateurs un service informatique</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#7333FF] mt-1 shrink-0"></i><span><strong>Réaliser les tests d'intégration et d'acceptation d'un service :</strong> Vérifier qu'une solution fonctionne conformément au besoin avant sa mise en production.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#7333FF] mt-1 shrink-0"></i><span><strong>Déployer un service :</strong> Installer, configurer et rendre accessible un outil ou un service aux utilisateurs.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-[#7333FF] mt-1 shrink-0"></i><span><strong>Accompagner les utilisateurs :</strong> Produire des guides utilisateurs, tutoriels et FAQ clairs pour favoriser l'autonomie.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROJETS & RÉALISATIONS (FILTRABLES + MODALE) -->
+        <section id="projets" class="py-20 bg-slate-50 dark:bg-slate-950">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Réalisations &amp; Projets</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#5100FF] to-[#7333FF] mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <!-- Filtres -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                    <button onclick="filterProjects('all', this)" class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-[#5100FF] text-white shadow-sm shadow-[#5100FF]/25 transition-all">Tous</button>
+                    <button onclick="filterProjects('monde1', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#5100FF] transition-all">Monde 1</button>
+                    <button onclick="filterProjects('monde2', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#5100FF] transition-all">Monde 2</button>
+                </div>
+
+                <!-- Grille de projets -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Projet 1 -->
+                    <article data-category="monde1" onclick="openModal('proj1')" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#5100FF]/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#3B00BD] dark:text-[#E6DCFF]">Monde 1</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-[#5100FF] dark:group-hover:text-[#7333FF] transition-colors"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#5100FF] dark:group-hover:text-[#7333FF] transition-colors">Atelier « Prendre ses marques »</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                                Prise en main de l'environnement BTS SIO, organisation collaborative et gestion de projet en équipe.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Google Workspace</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Git</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Trello</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Markdown</span>
+                        </div>
+                    </article>
+
+                    <!-- Projet 2 -->
+                    <article data-category="monde2" onclick="openModal('proj2')" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#5100FF]/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#3B00BD] dark:text-[#E6DCFF]">Monde 2</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-[#5100FF] dark:group-hover:text-[#7333FF] transition-colors"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#5100FF] dark:group-hover:text-[#7333FF] transition-colors">Ticket d'incident de Camille (« Mon ordinateur ne s'allume plus »)</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                                Création en compte post-only : titre clair, description précise (quoi, depuis quand, quel poste), urgence élevée et vérifications.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">GLPI</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Post-only</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Support N1</span>
+                        </div>
+                    </article>
+
+                    <!-- Projet 3 -->
+                    <article data-category="monde2" onclick="openModal('proj3')" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#5100FF]/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#3B00BD] dark:text-[#E6DCFF]">Monde 2</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-[#5100FF] dark:group-hover:text-[#7333FF] transition-colors"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#5100FF] dark:group-hover:text-[#7333FF] transition-colors">Univers du savoir : Déploiement &amp; Documentation</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                                Tests d'intégration et d'acceptation, déploiement de service et rédaction de guides utilisateurs / FAQ pour l'autonomie.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Tests</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Wiki / FAQ</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300">Guide Utilisateur</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. VEILLE TECHNOLOGIQUE -->
+        <section id="veille" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Veille Technologique</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+                        Une démarche structurée pour suivre les évolutions majeures du secteur informatique.
+                    </p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#5100FF] to-[#7333FF] mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Méthodologie -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
+                            <i class="fa-solid fa-sliders text-[#5100FF] dark:text-[#7333FF]"></i>
+                            Méthodologie &amp; Outils
+                        </h3>
+                        <ul class="space-y-4 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center shrink-0"><i class="fa-solid fa-rss"></i></div>
+                                <div><strong class="text-slate-900 dark:text-white block">Flux RSS (Feedly)</strong>Agrégation de sites spécialisés en cybersécurité, systèmes et développement.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center shrink-0"><i class="fa-solid fa-bell"></i></div>
+                                <div><strong class="text-slate-900 dark:text-white block">Google Alerts &amp; Newsletters</strong>Alertes ciblées sur des mots-clés techniques et lectures des bulletins d'actualité IT.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#5100FF] dark:text-[#7333FF] flex items-center justify-center shrink-0"><i class="fa-regular fa-calendar-check"></i></div>
+                                <div><strong class="text-slate-900 dark:text-white block">Rythme de veille</strong>Consultation hebdomadaire avec rédaction d'une fiche de synthèse mensuelle.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sujets suivis -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
+                            <i class="fa-solid fa-lightbulb text-[#7333FF]"></i>
+                            Thématiques suivies
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/60">
+                                <h4 class="font-semibold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved text-[#5100FF] dark:text-[#7333FF]"></i>
+                                    Cybersécurité &amp; gestion des vulnérabilités
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Suivi des failles critiques (CVE), correctifs et bonnes pratiques de sécurisation des postes.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/60">
+                                <h4 class="font-semibold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-robot text-[#7333FF]"></i>
+                                    IA générative dans le support IT
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Automatisation du triage de tickets, assistants de diagnostic et bases de connaissances intelligentes.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/60">
+                                <h4 class="font-semibold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-cloud text-[#5100FF] dark:text-[#7333FF]"></i>
+                                    Cloud &amp; Virtualisation
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Évolutions des infrastructures hybrides, conteneurisation et déploiement agile de services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT -->
+        <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-950">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Me contacter</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#5100FF] to-[#7333FF] mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                    <!-- Infos de contact -->
+                    <div class="md:col-span-2 space-y-5">
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-2">Adresse e-mail</h3>
+                            <p id="email-text" class="text-sm text-[#5100FF] dark:text-[#7333FF] font-medium break-all mb-4">luka.baillachee@gmail.com</p>
+                            <button onclick="copyEmail()" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#5100FF] hover:text-white dark:hover:bg-[#5100FF] text-slate-700 dark:text-slate-200 text-sm font-medium transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-btn-label">Copier l'e-mail</span>
+                            </button>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-4">Réseaux professionnels</h3>
+                            <div class="flex flex-col gap-3">
+                                <a href="#" onclick="event.preventDefault(); showToast('Lien LinkedIn à configurer.');" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#5100FF] transition-colors text-sm font-medium">
+                                    <i class="fa-brands fa-linkedin text-lg text-[#5100FF] dark:text-[#7333FF]"></i>
+                                    LinkedIn (Profil)
+                                </a>
+                                <a href="#" onclick="event.preventDefault(); showToast('Lien GitHub à configurer.');" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#5100FF] transition-colors text-sm font-medium">
+                                    <i class="fa-brands fa-github text-lg text-slate-800 dark:text-white"></i>
+                                    GitHub (Dépôts)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de contact -->
+                    <div class="md:col-span-3 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <form id="contact-form" class="space-y-4" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nom complet</label>
+                                    <input type="text" id="name" required placeholder="Votre nom" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-[#5100FF] focus:ring-2 focus:ring-[#5100FF]/20 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">E-mail</label>
+                                    <input type="email" id="email" required placeholder="vous@exemple.fr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-[#5100FF] focus:ring-2 focus:ring-[#5100FF]/20 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Sujet</label>
+                                <input type="text" id="subject" required placeholder="Proposition de stage, question..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-[#5100FF] focus:ring-2 focus:ring-[#5100FF]/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                <textarea id="message" rows="4" required placeholder="Votre message..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-[#5100FF] focus:ring-2 focus:ring-[#5100FF]/20 outline-none text-sm transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#5100FF] to-[#3B00BD] hover:from-[#7333FF] hover:to-[#5100FF] text-white font-semibold shadow-md shadow-[#5100FF]/25 transition-all">
+                                Envoyer le message
+                            </button>
+                            <p id="form-feedback" class="hidden text-center text-sm font-medium mt-2"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+            Portfolio BTS SIO — <span class="font-semibold text-slate-700 dark:text-slate-200">Luka Baillache</span> · EFREI BTS SIO 1 GROUPE 1 SIO 1 · 2026
+        </p>
+    </footer>
+
+    <!-- Modale de détails de projet -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeModal()" aria-label="Fermer la fenêtre" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3"></span>
+            <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white mb-3"></h3>
+            <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
+            <div class="mb-5">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Missions réalisées / Détails</h4>
+                <ul id="modal-missions" class="space-y-2 text-sm text-slate-700 dark:text-slate-300"></ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Outils utilisés</h4>
+                <div id="modal-tools" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast (remplace alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-[#240075] dark:bg-[#5100FF] text-white text-sm font-medium shadow-xl transition-all"></div>
+
+    <!-- Logique JavaScript -->
+    <script>
+        // 1. Gestion du mode clair / sombre
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcon() {
+            if (htmlEl.classList.contains('dark')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            htmlEl.classList.toggle('light');
+            updateThemeIcon();
+        });
+
+        // 2. Menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Onglets Compétences (Monde 1 & Monde 2)
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+            });
+            document.getElementById('tab-' + tabId).className = 'tab-btn px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-gradient-to-r from-[#5100FF] to-[#3B00BD] text-white shadow-md shadow-[#5100FF]/25';
+        }
+
+        // 4. Filtrage des projets
+        function filterProjects(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#5100FF] transition-all';
+            });
+            if (btnEl) {
+                btnEl.className = 'filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-[#5100FF] text-white shadow-sm shadow-[#5100FF]/25 transition-all';
+            }
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Données et gestion de la modale de projet
+        const projectDetails = {
+            proj1: {
+                badge: 'Monde 1 · Prendre ses marques',
+                badgeClass: 'bg-[#7333FF]/10 dark:bg-[#7333FF]/20 text-[#3B00BD] dark:text-[#E6DCFF]',
+                title: 'Atelier « Prendre ses marques »',
+                desc: 'Prise en main de l\'environnement BTS SIO à l\'EFREI (EFREI BTS SIO 1 GROUPE 1 SIO 1), recensement du patrimoine informatique, organisation collaborative et initiation au portfolio.',
+                missions: [
+                    'Recenser les ressources numériques et comprendre l\'architecture poste / réseau.',
+                    'Organiser les tâches en mode projet avec un tableau Kanban / Trello et rédiger des comptes rendus.',
+                    'Mettre en place l\'environnement d\'apprentissage et initier le portfolio professionnel.'
+                ],
+                tools: ['Google Workspace', 'Git', 'Trello', 'Markdown']
+            },
+            proj2: {
+                badge: 'Monde 2 · Univers du savoir',
+                badgeClass: 'bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#3B00BD] dark:text-[#E6DCFF]',
+                title: 'Ticket d\'incident de Camille — « Mon ordinateur ne s\'allume plus »',
+                desc: 'Création d\'un ticket en compte post-only (demandeur : Camille) avec un titre clair, une description structurée (quoi, depuis quand, quel poste), une urgence élevée et les vérifications de premier niveau.',
+                missions: [
+                    'Titre : Ordinateur ne s\'allume plus — Poste de Camille · Urgence : Élevée (poste bloqué).',
+                    'Quoi : Aucun affichage, aucun voyant ni réaction à l\'appui sur le bouton d\'alimentation · Depuis quand : À préciser · Quel poste : Poste de Camille (identifiant / salle à renseigner).',
+                    'Vérifications : Contrôle du câble et de la prise secteur, test d\'un autre câble/prise si disponible, appui long (10–15 s) hors secteur pour vider l\'électricité résiduelle.'
+                ],
+                tools: ['GLPI', 'Compte post-only', 'Support N1']
+            },
+            proj3: {
+                badge: 'Monde 2 · Mettre à disposition et soutenir',
+                badgeClass: 'bg-[#5100FF]/10 dark:bg-[#5100FF]/20 text-[#3B00BD] dark:text-[#E6DCFF]',
+                title: 'Univers du savoir : Déploiement & Documentation de service',
+                desc: 'Validation technique et accompagnement utilisateur lors de la mise à disposition d\'un service informatique au sein de l\'Univers du savoir.',
+                missions: [
+                    'Réaliser les tests d\'intégration et d\'acceptation pour vérifier la conformité avant mise en production.',
+                    'Déployer le service et le rendre accessible aux utilisateurs.',
+                    'Rédiger des guides utilisateurs, tutoriels et FAQ clairs pour favoriser l\'autonomie.'
+                ],
+                tools: ['Tests d\'acceptation', 'Wiki / FAQ', 'Guide Utilisateur']
+            }
+        };
+
+        function openModal(id) {
+            const data = projectDetails[id];
+            if (!data) return;
+            const badgeEl = document.getElementById('modal-badge');
+            badgeEl.textContent = data.badge;
+            badgeEl.className = 'inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 ' + data.badgeClass;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+
+            const missionsEl = document.getElementById('modal-missions');
+            missionsEl.innerHTML = data.missions.map(m => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#5100FF] dark:text-[#7333FF] mt-1 text-xs"></i><span>${m}</span></li>`).join('');
+
+            const toolsEl = document.getElementById('modal-tools');
+            toolsEl.innerHTML = data.tools.map(t => `<span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">${t}</span>`).join('');
+
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+
+        // 6. Copier l'e-mail (compatible iframe via execCommand)
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copy-btn-label');
+            label.textContent = 'E-mail copié !';
+            showToast('Adresse e-mail copiée dans le presse-papiers.');
+            setTimeout(() => label.textContent = 'Copier l\'e-mail', 2500);
+        }
+
+        // 7. Formulaire de contact (validation côté client)
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const feedback = document.getElementById('form-feedback');
+
+            if (!name || !email || !subject || !message || !email.includes('@')) {
+                feedback.textContent = 'Veuillez remplir tous les champs avec une adresse e-mail valide.';
+                feedback.className = 'text-center text-sm font-medium mt-2 text-rose-500';
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            feedback.textContent = 'Merci ' + name + ' ! Votre message a bien été enregistré (simulation).';
+            feedback.className = 'text-center text-sm font-medium mt-2 text-[#5100FF] dark:text-[#7333FF]';
+            feedback.classList.remove('hidden');
+            e.target.reset();
+        });
+
+        // 8. Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // 9. Animation au défilement (IntersectionObserver)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
